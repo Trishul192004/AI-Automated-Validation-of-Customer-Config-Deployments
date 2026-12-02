@@ -1,8 +1,18 @@
 [theme]
-primaryColor = "#3279D4"
-backgroundColor = "#F7F9FC"
-secondaryBackgroundColor = "#EAF0F8"
-textColor = "#14233B"
+base = "light"
+primaryColor = "#16734F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF4F0"
+textColor = "#182E25"
+borderColor = "#D8E5DE"
+showWidgetBorder = true
+
+[theme.sidebar]
+primaryColor = "#A6F3CB"
+backgroundColor = "#102C24"
+secondaryBackgroundColor = "#1B3A31"
+textColor = "#E9F7EF"
+borderColor = "#36564A"
 
 [server]
 address = "127.0.0.1"

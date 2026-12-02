@@ -9,7 +9,7 @@ Python, Streamlit, SQLite, JSON Schema, PyYAML, Plotly, Pytest
 - Built a local configuration readiness tool for JSON and YAML, with 18 deterministic finding identifiers covering input handling, schema violations and production security settings.
 - Implemented severity-based scoring, masked configuration previews and automatic revalidation of suggested corrections.
 - Developed a Plotly dashboard, persistent SQLite scan history and downloadable JSON reports.
-- Added optional LLM explanations from curated rule metadata and automated tests for validation, redaction, correction, persistence and provider failure handling.
+- Implemented a Git-backed configuration gate that reuses the validator and publishes baseline deltas in JSON. Verified pass and fail behavior locally against committed configuration changes.
 
 ## Explain the project
 

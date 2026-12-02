@@ -1,0 +1,37 @@
+name: Configuration gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate changed configurations
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependencies
+        run: python -m pip install -r requirements-validation.txt
+      - name: Run configuration gate
+        id: gate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MERGE_SHA: ${{ github.sha }}
+        run: python -m deployguard.cli gate --base "$BASE_SHA" --head "$MERGE_SHA" --output "$RUNNER_TEMP/config-gate-report.json"
+      - name: Upload validation report
+        if: ${{ !cancelled() && (steps.gate.outcome == 'success' || steps.gate.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployguard-config-gate
+          path: ${{ runner.temp }}/config-gate-report.json
+          if-no-files-found: ignore
+          retention-days: 14

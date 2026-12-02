@@ -110,3 +110,15 @@ def test_provider_receives_curated_metadata_only(monkeypatch):
     assert b"private-filename" not in request.data
     assert b"password123" not in request.data
     assert b"HARDCODED" in request.data
+
+
+def test_travis_guidance_explains_profile_mismatch_and_missing_fields(monkeypatch):
+    monkeypatch.delenv("DEPLOYGUARD_AI_URL", raising=False)
+    report, _ = scan(".travis.yml", b"language: python")
+    advice = explain(report)
+    assert advice["source"] == "Rule-based fallback"
+    assert "profile mismatch" in advice["profile_note"]
+    assert "4 blocking findings" in advice["summary"]
+    database = next(step for step in advice["steps"] if step["path"] == "$.database")
+    assert "host, port, name, username, password, tls" in database["correction"]
+    assert advice["steps"][-1]["severity"] == "Information"
