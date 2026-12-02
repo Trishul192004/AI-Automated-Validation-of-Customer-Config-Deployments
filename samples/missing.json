@@ -1,0 +1,16 @@
+{
+  "environment": "production",
+  "server": {
+    "port": 443,
+    "debug": false,
+    "tls": true,
+    "timeout_seconds": 30
+  },
+  "logging": {
+    "level": "INFO"
+  },
+  "resources": {
+    "replicas": 2,
+    "memory_mb": 256
+  }
+}

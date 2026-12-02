@@ -1,0 +1,5 @@
+streamlit>=1.50,<2
+PyYAML>=6.0.2,<7
+jsonschema>=4.23,<5
+plotly>=6,<7
+pytest>=8.3,<10

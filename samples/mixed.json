@@ -1,0 +1,24 @@
+{
+  "environment": "production",
+  "server": {
+    "port": 0,
+    "debug": false,
+    "tls": true,
+    "timeout_seconds": 30
+  },
+  "database": {
+    "host": "db.example.test",
+    "port": 5432,
+    "name": "orders",
+    "username": "orders_app",
+    "password": "${DB_PASSWORD}",
+    "tls": true
+  },
+  "logging": {
+    "level": "DEBUG"
+  },
+  "resources": {
+    "replicas": 2,
+    "memory_mb": 256
+  }
+}
